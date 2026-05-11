@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a56db" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My Fashion Store" />
+  <meta name="description" content="Best fashion store - Shop latest trends" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>My Fashion Store</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1141a3;
+      --primary-light: #e8f0fe;
+      --accent: #0e9de8;
+      --white: #ffffff;
+      --bg: #f7f9fc;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --card-shadow: 0 2px 12px rgba(26,86,219,0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+    .topbar-icons { display: flex; gap: 18px; align-items: center; }
+    .topbar-icons svg { width: 22px; height: 22px; stroke: white; fill: none; stroke-width: 2; cursor: pointer; }
+    .cart-badge {
+      position: relative;
+      cursor: pointer;
+    }
+    .badge-dot {
+      position: absolute;
+      top: -4px; right: -6px;
+      background: #f59e0b;
+      color: white;
+      font-size: 9px;
+      font-weight: 600;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Search ── */
+    .search-bar {
+      background: var(--white);
+      margin: 16px 16px 0;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      gap: 10px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+    .search-bar svg { width: 18px; height: 18px; stroke: var(--text-muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .search-bar input {
+      border: none; outline: none; background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--text);
+      width: 100%;
+    }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    /* ── Banner ── */
+    .banner {
+      margin: 16px 16px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      right: -20px; top: -20px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      right: 20px; bottom: -30px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .banner-tag {
+      background: rgba(255,255,255,0.2);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .banner p { font-size: 13px; opacity: 0.85; margin-bottom: 16px; }
+    .banner-btn {
+      background: white;
+      color: var(--primary);
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .banner-btn:active { transform: scale(0.97); }
+
+    /* ── Section Header ── */
+    .section {
+      margin: 24px 16px 0;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .section-link {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ── Categories ── */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex-shrink: 0;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .cat-chip.active, .cat-chip:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* ── Product Grid ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.15s;
+      position: relative;
+    }
+    .product-card:active { transform: scale(0.98); }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .product-img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #e8f0fe 0%, #dbeafe 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .product-img-placeholder svg { width: 40px; height: 40px; stroke: var(--primary); opacity: 0.5; fill: none; stroke-width: 1.5; }
+    .product-img-placeholder span { font-size: 11px; color: var(--primary); opacity: 0.6; }
+    .wishlist-btn {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .wishlist-btn svg { width: 14px; height: 14px; stroke: var(--text-muted); fill: none; stroke-width: 2; }
+    .wishlist-btn.active svg { stroke: #ef4444; fill: #ef4444; }
+    .badge-sale {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: #ef4444;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .product-info { padding: 12px; }
+    .product-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-prices { display: flex; align-items: center; gap: 6px; }
+    .price-new { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .price-old { font-size: 12px; color: var(--text-muted); text-decoration: line-through; }
+    .product-rating { display: flex; align-items: center; gap: 3px; margin-top: 4px; }
+    .stars { color: #f59e0b; font-size: 11px; }
+    .rating-count { font-size: 11px; color: var(--text-muted); }
+    .add-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .add-btn:active { background: var(--primary-dark); }
+
+    /* ── Bottom Nav ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 16px;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      min-width: 56px;
+    }
+    .nav-item svg { width: 22px; height: 22px; stroke: var(--text-muted); fill: none; stroke-width: 2; }
+    .nav-item span { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+    .nav-item.active svg { stroke: var(--primary); }
+    .nav-item.active span { color: var(--primary); }
+    .nav-item.active .nav-dot {
+      width: 4px; height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      margin-top: -2px;
+    }
+
+    /* ── Install Prompt ── */
+    .install-prompt {
+      position: fixed;
+      bottom: 88px; left: 16px; right: 16px;
+      background: var(--primary-dark);
+      color: white;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(26,86,219,0.35);
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .install-prompt svg { width: 28px; height: 28px; flex-shrink: 0; fill: none; stroke: white; stroke-width: 2; }
+    .install-text { flex: 1; }
+    .install-text strong { font-size: 13px; display: block; margin-bottom: 2px; }
+    .install-text span { font-size: 11px; opacity: 0.8; }
+    .install-actions { display: flex; gap: 8px; }
+    .btn-install {
+      background: white; color: var(--primary);
+      border: none; border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-dismiss {
+      background: rgba(255,255,255,0.15); color: white;
+      border: none; border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      top: 80px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      background: #111;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 300;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── Iframe wrapper for Shopify ── */
+    .shop-frame-container {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: white;
+      flex-direction: column;
+    }
+    .shop-frame-container.open { display: flex; }
+    .frame-topbar {
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .frame-topbar button {
+      background: none; border: none;
+      color: white; cursor: pointer;
+      display: flex; align-items: center;
+    }
+    .frame-topbar button svg { width: 24px; height: 24px; stroke: white; fill: none; stroke-width: 2; }
+    .frame-topbar span {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+    .shop-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="topbar-logo">My Fashion Store</div>
+  <div class="topbar-icons">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <div class="cart-badge" onclick="openShop('cart')">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="badge-dot" id="cart-count">0</span>
+    </div>
+  </div>
+</header>
+
+<!-- Search -->
+<div class="search-bar" onclick="openShop('search')">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+  <input type="text" placeholder="Kapde, jeans, shoes search karein..." readonly />
+</div>
+
+<!-- Banner -->
+<div class="section" style="margin-top:16px">
+  <div class="banner">
+    <div class="banner-tag">New Collection</div>
+    <h2>Summer 2025<br>Styles Live!</h2>
+    <p>Latest trends, best prices</p>
+    <button class="banner-btn" onclick="openShop()">Abhi Shop Karein</button>
+  </div>
+</div>
+
+<!-- Categories -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Categories</span>
+  </div>
+  <div class="categories">
+    <div class="cat-chip active" onclick="filterCat(this,'all')">Sab Kuch</div>
+    <div class="cat-chip" onclick="filterCat(this,'men')">Men</div>
+    <div class="cat-chip" onclick="filterCat(this,'women')">Women</div>
+    <div class="cat-chip" onclick="filterCat(this,'kids')">Kids</div>
+    <div class="cat-chip" onclick="filterCat(this,'accessories')">Accessories</div>
+    <div class="cat-chip" onclick="filterCat(this,'sale')">Sale</div>
+  </div>
+</div>
+
+<!-- Products -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Featured Products</span>
+    <a class="section-link" onclick="openShop()">Sab Dekho →</a>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- Generated by JS -->
+  </div>
+</div>
+
+<!-- Trending -->
+<div class="section" style="margin-bottom:8px">
+  <div class="section-header">
+    <span class="section-title">Trending Now</span>
+    <a class="section-link" onclick="openShop()">Aur Dekho →</a>
+  </div>
+  <div class="products-grid" id="trending-grid"></div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="setNav(this)">
+    <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item" onclick="openShop('collections'); setNav(this)">
+    <svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+    <span>Categories</span>
+  </div>
+  <div class="nav-item" onclick="openShop('collections/sale'); setNav(this)">
+    <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Offers</span>
+  </div>
+  <div class="nav-item" onclick="openShop('cart'); setNav(this)">
+    <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+    <span>Cart</span>
+  </div>
+  <div class="nav-item" onclick="openShop('account'); setNav(this)">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Account</span>
+  </div>
+</nav>
+
+<!-- Install Prompt -->
+<div class="install-prompt" id="install-prompt" style="display:none">
+  <svg viewBox="0 0 24 24"><path d="M12 2v13m0 0-4-4m4 4 4-4M4 16v4h16v-4"/></svg>
+  <div class="install-text">
+    <strong>App Install Karein</strong>
+    <span>Home screen pe add karein — free!</span>
+  </div>
+  <div class="install-actions">
+    <button class="btn-install" id="btn-install">Install</button>
+    <button class="btn-dismiss" onclick="dismissInstall()">✕</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Shopify Frame -->
+<div class="shop-frame-container" id="shop-frame-container">
+  <div class="frame-topbar">
+    <button onclick="closeShop()">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 7 7M5 12l7-7"/></svg>
+    </button>
+    <span>My Fashion Store</span>
+  </div>
+  <iframe class="shop-frame" id="shop-iframe" src="" allow="payment"></iframe>
+</div>
+
+<script>
+  const STORE_URL = 'https://3dbf40-02.myshopify.com';
+
+  const sampleProducts = [
+    { name: 'Classic Blue Shirt', price: 899, old: 1299, cat: 'men', rating: 4.5, reviews: 128, sale: true },
+    { name: 'Floral Dress', price: 1299, old: 1899, cat: 'women', rating: 4.7, reviews: 84, sale: true },
+    { name: 'Slim Fit Jeans', price: 1599, old: null, cat: 'men', rating: 4.3, reviews: 201, sale: false },
+    { name: 'Silk Kurta Set', price: 2199, old: 2999, cat: 'women', rating: 4.8, reviews: 56, sale: true },
+    { name: 'Kids Cotton T-Shirt', price: 399, old: 599, cat: 'kids', rating: 4.6, reviews: 312, sale: true },
+    { name: 'Leather Belt', price: 549, old: null, cat: 'accessories', rating: 4.4, reviews: 89, sale: false },
+  ];
+
+  const trendingProducts = [
+    { name: 'Printed Co-ord Set', price: 1799, old: 2499, cat: 'women', rating: 4.9, reviews: 43, sale: true },
+    { name: 'Cargo Pants', price: 1199, old: null, cat: 'men', rating: 4.2, reviews: 167, sale: false },
+    { name: 'Ethnic Lehenga', price: 3499, old: 4999, cat: 'women', rating: 5.0, reviews: 28, sale: true },
+    { name: 'Kids Hoodie', price: 799, old: 999, cat: 'kids', rating: 4.7, reviews: 95, sale: false },
+  ];
+
+  let cartCount = 0;
+  let activeFilter = 'all';
+
+  function renderProducts(products, gridId, filter = 'all') {
+    const grid = document.getElementById(gridId);
+    const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter || (filter === 'sale' && p.sale));
+    grid.innerHTML = filtered.map((p, i) => `
+      <div class="product-card" onclick="openShop('products')">
+        <div class="product-img-placeholder">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>${p.cat}</span>
+        </div>
+        ${p.sale ? '<span class="badge-sale">Sale</span>' : ''}
+        <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-prices">
+            <span class="price-new">₹${p.price}</span>
+            ${p.old ? `<span class="price-old">₹${p.old}</span>` : ''}
+          </div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 ? '½' : ''}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+        </div>
+        <button class="add-btn" onclick="event.stopPropagation(); addToCart('${p.name}')">Cart Mein Dalo</button>
+      </div>
+    `).join('');
+  }
+
+  function filterCat(el, cat) {
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    activeFilter = cat;
+    renderProducts(sampleProducts, 'products-grid', cat);
+    renderProducts(trendingProducts, 'trending-grid', cat);
+  }
+
+  function addToCart(name) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+    showToast(`"${name}" cart mein add ho gaya! 🛒`);
+  }
+
+  function toggleWishlist(btn) {
+    btn.classList.toggle('active');
+    showToast(btn.classList.contains('active') ? '❤️ Wishlist mein add kiya!' : 'Wishlist se hataya');
+  }
+
+  function openShop(path = '') {
+    const url = path ? `${STORE_URL}/${path}` : STORE_URL;
+    document.getElementById('shop-iframe').src = url;
+    document.getElementById('shop-frame-container').classList.add('open');
+  }
+
+  function closeShop() {
+    document.getElementById('shop-frame-container').classList.remove('open');
+    document.getElementById('shop-iframe').src = '';
+  }
+
+  function setNav(el) {
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.classList.remove('active');
+      const dot = n.querySelector('.nav-dot');
+      if (dot) dot.remove();
+    });
+    el.classList.add('active');
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    el.appendChild(dot);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function dismissInstall() {
+    document.getElementById('install-prompt').style.display = 'none';
+    localStorage.setItem('pwa_dismissed', '1');
+  }
+
+  // PWA Install
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!localStorage.getItem('pwa_dismissed')) {
+      setTimeout(() => {
+        document.getElementById('install-prompt').style.display = 'flex';
+      }, 3000);
+    }
+  });
+
+  document.getElementById('btn-install').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') showToast('App install ho gaya! 🎉');
+      deferredPrompt = null;
+    }
+    document.getElementById('install-prompt').style.display = 'none';
+  });
+
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // Init
+  renderProducts(sampleProducts, 'products-grid');
+  renderProducts(trendingProducts, 'trending-grid');
+</script>
+</body>
+</html>
